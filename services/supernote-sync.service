@@ -1,0 +1,23 @@
+[Unit]
+Description=Supernote Manta sync (Browse & Access puller)
+After=network-online.target apache2.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/srv/nas/config/supernote-sync.env
+ExecStart=/usr/bin/python3 /srv/nas/services/supernote-puller/supernote_sync.py
+User=www-data
+Group=www-data
+Nice=10
+IOSchedulingClass=idle
+
+# Hardening
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/srv/nas /mnt/storage
+
+[Install]
+WantedBy=multi-user.target

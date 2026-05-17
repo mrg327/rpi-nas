@@ -1,0 +1,13 @@
+[Unit]
+Description=Run Supernote sync periodically
+Requires=supernote-sync.service
+
+[Timer]
+# Every 15 minutes, plus once 2 minutes after boot
+OnBootSec=2min
+OnUnitActiveSec=15min
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
